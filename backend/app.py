@@ -191,6 +191,9 @@ if __name__ == '__main__':
     # Get port from environment variable (for cloud deployment)
     port = int(os.environ.get('PORT', 5000))
     
+    # Disable debug in production (cloud platforms)
+    debug_mode = os.environ.get('FLASK_DEBUG', 'False').lower() == 'true'
+    
     start_background_thread()
-    socketio.run(app, host='0.0.0.0', port=port, debug=True)
+    socketio.run(app, host='0.0.0.0', port=port, debug=debug_mode, allow_unsafe_werkzeug=True)
 
