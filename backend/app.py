@@ -188,6 +188,9 @@ if __name__ == '__main__':
     print("  NOTE: Run as Administrator for packet capture")
     print("=" * 50)
     
+    # Get port from environment variable (for cloud deployment)
+    port = int(os.environ.get('PORT', 5000))
+    
     start_background_thread()
-    socketio.run(app, host='0.0.0.0', port=5000, debug=True)
+    socketio.run(app, host='0.0.0.0', port=port, debug=True)
 
